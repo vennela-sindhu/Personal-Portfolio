@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume-Vennela</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --accent: #8a2be2;
+            --accent-glow: rgba(138, 43, 226, 0.4);
+            --text: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+           color: (var(--accent));
+            text-decoration: none;
+            position: relative;
+
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Navigation Styles */
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100vh;
+            background: var(--darker-bg);
+            padding: 2rem;
+            transition: right 0.3s ease;
+            z-index: 1000;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+        }
+
+        .mobile-nav ul li {
+            margin-bottom: 1.5rem;
+        }
+
+        .mobile-nav ul li a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: block;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .mobile-nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at 75% 30%, var(--accent-glow) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, var(--darker-bg) 0%, transparent 100%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--accent) 30%, #ffffff 70%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero a {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, var(--accent), #7b1fa2);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            border: 2px solid transparent;
+        }
+
+        .hero a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px var(--accent-glow);
+            background: linear-gradient(45deg, #7b1fa2, var(--accent));
+            border-color: var(--accent);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            margin: 2rem auto;
+            max-width: 900px;
+            padding: 2rem;
+            background: var(--darker-bg);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            scroll-margin-top: 100px; /* This ensures sections aren't hidden under fixed nav */
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--accent-glow);
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--accent) 30%, #ffffff 70%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px var(--accent-glow);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--accent);
+            width: 40px;
+            text-align: center;
+        }
+
+        .contact-item h3 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            color: var(--accent);
+        }
+
+        .contact-item p {
+            opacity: 0.9;
+        }
+
+        /* Links */
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+
+        /*footer Section*/
+        footer {
+            background: var(--darker-bg);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 100px;
+            }
+
+            .hero {
+                min-height: 50vh;
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-nav-toggle {
+                display: block;
+            }
+
+            section {
+                margin: 1rem;
+                padding: 1.5rem;
+                scroll-margin-top: 120px;
+            }
+
+            section h2 {
+                font-size: 1.7rem;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero a {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            section {
+                padding: 1rem;
+                margin: 0.5rem;
+                scroll-margin-top: 140px;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a class="logo">Resume</a>
+
+        <button class="mobile-nav-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav">
+        <div class="mobile-nav-header">
+            <div class="mobile-nav-logo">Explore</div>
+            <button class="mobile-nav-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul>
+            <li><a href="/">About</a></li>
+            <li><a href="/projects">Projects</a></li>
+            <li><a href="/resume">Resume</a></li>
+        </ul>
+    </nav>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Vennela Sindhu</h1>
+        <p>Aspiring Software Engineer | Tech Enthusiast</p>
+        <a href="#career-obj">View My Journey</a>
+    </div>
+
+    <section id="career-obj">
+        <h2>Career Objective</h2>
+        <p>
+            To give my Software Career a solid start by joining eminent and highly professional Software Company and contribute to the success of the company by outstanding performances and thereby advancing my career.
+        </p>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        <div class="card">
+            <h3>Bachelor of Technology in Computer Science</h3>
+            <p>Sridevi Women's Engineering College</p>
+            <p>CGPA: 7.5 | 2021-2025</p>
+        </div>
+        <div class="card">
+            <h3>Intermediate</h3>
+            <p>Narayana Junior College</p>
+            <p> CGPA: 8.5 | 2019-2021</p>
+        </div>
+        <div class="card">
+            <h3>SSC</h3>
+            <p>Manjeera High School</p>
+            <p>CGPA: 9.5 | 2018-2019</p>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>Experience</h2>
+        <div class="card">
+          <h3>Ex-Intern at Accenture</h3>
+          <p><strong>Role: </strong>Packaged Application Development Associate</p>
+          <p><strong>Duration: </strong> Feb-Jun 2025</p>
+          <p>Gained comprehensive knowledge of Oracle Utilities applications including Customer Care and Billing (CC&B), Meter Data Management (MDM), and Oracle Utilities Mobile Workforce Management.</p>
+
+        </div>
+      </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="card">
+            <h3>Enhanced Smart Watch User Authentication System   </h3>
+            <p>Tools Used: HTML, CSS, JavaScript, MySQL, Python</p>
+            <p>This project offers a novel smartwatch authentication system that uses dual-mode behavioral biometrics—Electromyography (EMG) signals and arm movements captured during clapping.  </p>
+        </div>
+        <div class="card">
+            <h3>Portfolio</h3>
+            <p>Tools Used: HTML, CSS,JavaScript</p>
+            <p>A collection of my work and passions, reflecting creativity, learning, and innovation.</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Skills</h2>
+        <div class="card">
+            <p><strong>Technical Skills:</strong> HTML, CSS, JavaScript, Java, Python</p>
+        </div>
+        <div class="card">
+            <p><strong>Soft Skills:</strong> Leadership, Problem Solving, Communication</p>
+        </div>
+        </section>
+
+        <section id="Languages">
+            <h2>Languages</h2>
+            <div class="card">
+                <p> English, Hindi, Telugu</p>
+            </div>
+        </section>
+
+
+    <section id="certifications">
+        <h2>Certifications</h2>
+        <div class="card">
+        <ul>
+            <li>Udacity: Programming with Python Fluency</li>
+            <li>Udacity: Java for ATCI Stream</li>
+            <li>Udacity: SQL Fluency</li>
+            <li>HackerRank: Certificate of Accomplishment in Python(Basic)</li>
+            <li>Infosys SpringBoard: Programming Using Java</li>
+           </ul>
+           </div>
+    </section>
+
+    <!-- Contact Section -->
+<section id="Contact">
+    <h2>Contact Me</h2>
+    <div class="contact-info">
+        <div class="contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+                <a href="mailto:sindhuvennela1@gmail.com">
+                    <h3>Email</h3>
+                </a>
+            </div>
+        </div>
+        <div class="contact-item">
+            <i class="fa-brands fa-linkedin-in"></i>
+            <div>
+                <a href="https://linkedin.com/in/vennela-sindhu"><h3>LinkedIn Profile</h3></a>
+            </div>
+        </div>
+        <div class="contact-item">
+            <i class="fab fa-github"></i>
+            <div>
+                <a href="https://github.com/vennela-sindhu"><h3>GitHub Profile</h3>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- link to javascript file -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+            <!-- Footer -->
+               <footer>
+                      <p>&copy; 2025 Vennela Sindhu. All rights reserved.</p>
+                    </footer>
+
+</body>
+</html>

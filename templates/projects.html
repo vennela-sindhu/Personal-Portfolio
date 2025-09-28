@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Projects</title>
+  <!-- link to fontawesome for inserting social media icons  -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Projects</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <style>
+      *{
+          margin:0;
+          padding:0;
+          box-sizing:border-box;
+          font-family:'Segoe UI',sans-serif;
+      }
+  
+      :root {
+        --dark-bg:#0a0a0a;
+        --darker-bg:#050505;
+        --accent:#8a2be2;
+        --accent-glow:rgba(138,43,226,0.4);
+        --text:#ffffff;
+      }
+  
+      body {
+        background:var(--dark-bg);
+        color:var(--text);
+        line-height:1.6;
+        overflow-x:hidden;
+      }
+  
+      /* Navigation */
+      .navbar {
+        position:fixed;
+        top:0;
+        width:100%;
+        padding:1.5rem 5%;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        background:rgba(10,10,10,0.95);
+        backdrop-filter:blur(10px);
+        z-index:1000;
+        border-bottom:1px solid rgba(255,255,255,0.1);
+      }
+      .logo {
+          font-size:1.8rem;
+          font-weight:700;
+          color: (var(--accent));
+          text-decoration:none;
+          position: relative;
+      }
+      .nav-links {
+          display:flex;
+          gap:2rem;
+          list-style:none;
+      }
+      .nav-links a {
+        color:var(--text);
+        text-decoration:none;
+        font-weight:500;
+        position:relative;
+        transition:.3s;
+      }
+      .nav-links a::after {
+        content:'';
+        position:absolute;
+        bottom:-5px;
+        left:0;
+        width:0;
+        height:2px;
+        background:var(--accent);
+        transition:.3s;
+      }
+      .nav-links a:hover::after {
+          width:100%;
+      }
+  
+      /* Projects Header */
+      .projects-header {
+        min-height:60vh;
+        display:flex;
+        align-items:center;
+        padding:15% 5% 5%;
+        background:radial-gradient(circle at 75% 30%,var(--accent-glow) 0%,transparent 30%);
+        text-align:center;
+      }
+      .projects-header-content {
+          max-width:800px;
+          margin:0 auto;
+      }
+      .projects-header h1 {
+        font-size:4rem;
+        margin-bottom:1.5rem;
+        background:linear-gradient(45deg,var(--accent)30%,#fff 70%);
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      }
+      .projects-header p {
+          font-size:1.2rem;
+          margin-bottom:2rem;
+          opacity:.8;
+      }
+  
+      /* Projects Section */
+      .projects-section {
+          padding:5rem 5%;
+          background:var(--darker-bg);
+      }
+      .projects-section h2 {
+        text-align:center;
+        font-size:2.5rem;
+        margin-bottom:3rem;
+        background:linear-gradient(45deg,var(--accent)30%,#fff 70%);
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      }
+      .projects-grid {
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+        gap:2.5rem;
+        margin-top:3rem;
+      }
+      .project-card {
+        border-radius:15px;
+        background:rgba(255,255,255,.1);
+        border:1px solid rgba(255,255,255,.1);
+        transition:.3s;
+        backdrop-filter:blur(5px);
+        overflow:hidden;
+      }
+      .project-card:hover {
+        transform:translateY(-10px);
+        border-color:var(--accent);
+        box-shadow:0 10px 30px var(--accent-glow);
+      }
+      .project-image {
+        height:200px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        background:linear-gradient(45deg,var(--accent-glow),#7b1fa2);
+        font-size:4rem;
+        color:#fff;
+      }
+      .project-content {
+          padding:2rem;
+      }
+      .project-content h3 {
+          font-size:1.5rem;
+          margin-bottom:1rem;
+      }
+      .project-content p {
+          opacity:.8;
+          line-height:1.6;
+          margin-bottom:1.5rem;
+      }
+      .project-tech {
+          display:flex;
+          flex-wrap:wrap;
+          gap:.5rem;
+          margin-bottom:1.5rem;
+      }
+      .tech-tag {
+        padding:.3rem .8rem;
+        font-size:.8rem;
+        border-radius:20px;
+        border:1px solid var(--accent);
+        background:rgba(138,43,226,.2);
+      }
+      .project-links {
+          display:flex;
+          gap:1rem;
+      }
+      .project-link {
+        display:inline-flex;
+        align-items:center;
+        gap:.5rem;
+        padding:.7rem 1.5rem;
+        border-radius:8px;
+        background:linear-gradient(45deg,var(--accent-glow),#7b1fa2);
+        color:#fff;
+        text-decoration:none;
+        font-weight:500;
+        transition:.3s;
+      }
+      .project-link:hover {
+          transform:translateY(-3px);
+          box-shadow:0 5px 15px var(--accent-glow);
+      }
+  
+      /* GitHub Section */
+      .github-section {
+          text-align:center;
+          padding:3rem 5%;
+      }
+      .github-section h2 {
+        font-size:2.5rem;
+        margin-bottom:1.5rem;
+        background:linear-gradient(45deg,var(--accent)30%,#fff 70%);
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      }
+      .github-section p {
+          font-size:1.1rem;
+          opacity:.8;
+          max-width:600px;
+          margin:0 auto 2rem;
+      }
+      .github-btn {
+        display:inline-flex;
+        align-items:center;
+        gap:.5rem;
+        padding:1rem 2rem;
+        max-width:250px;
+        margin:3rem auto 0;
+        border:1px solid rgba(255,255,255,.2);
+        border-radius:8px;color:#fff;
+        text-decoration:none;
+        font-weight:500;
+        background:rgba(255,255,255,.1);
+        transition:.3s;
+      }
+      .github-btn:hover {
+          background:var(--accent);
+          transform:translateY(-3px);
+          box-shadow:0 5px 15px var(--accent-glow);
+      }
+  
+      /* Footer */
+      footer {
+        background:var(--darker-bg);
+        padding:3rem 5%;
+        text-align:center;
+        border-top:1px solid rgba(255,255,255,.1);
+        margin-top:3rem;
+      }
+  
+      /* Mobile Navigation */
+      .mobile-nav-toggle {
+          display:none;
+          background:none;
+          border:none;
+          color:var(--text);
+          font-size:1.5rem;
+          cursor:pointer;
+          z-index:1001;
+      }
+      .mobile-nav {
+        position:fixed;
+        top:0;
+        right:-300px;
+        width:280px;
+        height:100vh;
+        background:var(--darker-bg);
+        padding:2rem;
+        transition:.3s;
+        z-index:1000;
+        box-shadow:-5px 0 15px rgba(0,0,0,.3);
+        border-left:1px solid rgba(255,255,255,.1);
+      }
+      .mobile-nav.active {
+          right:0;
+      }
+      .mobile-nav-header {
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          margin-bottom:2rem;
+          padding-bottom:1rem;
+          border-bottom:1px solid rgba(255,255,255,.1);
+      }
+      .mobile-nav-close {
+          background:none;
+          border:none;
+          color:var(--text);
+          font-size:1.5rem;
+          cursor:pointer;
+      }
+      .mobile-nav-logo {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: var(--accent);
+      }
+      .mobile-nav ul {
+          list-style:none;
+      }
+      .mobile-nav ul li {
+          margin-bottom:1.5rem;
+      }
+      .mobile-nav ul li a {
+          color:var(--text);
+          text-decoration:none;
+          font-size:1.1rem;
+          display:block;
+          padding:.5rem 0;
+          border-bottom:1px solid rgba(255,255,255,.05);
+      }
+      .mobile-nav ul li a:hover {
+          color:var(--accent);
+      }
+      .overlay {
+          position:fixed;
+          top:0;
+          left:0;
+          width:100%;
+          height:100%;
+          background:rgba(0,0,0,.5);
+          z-index:999;
+          display:none;
+      }
+      .overlay.active {
+          display:block;
+      }
+      @media(max-width:768px) {
+          .nav-links {
+              display:none;
+          }
+          .mobile-nav-toggle {
+              display:block;
+          }
+      }
+    </style>
+  </head>
+  
+  <body>
+    <!-- navigation -->
+    <nav class="navbar">
+      <a class="logo">Web Developer</a>
+      <ul class="nav-links">
+        <li><a href="/">About</a></li>
+        <li><a href="/projects">Projects</a></li>
+        <li><a href="/resume">Resume</a></li>
+      </ul>
+      <button class="mobile-nav-toggle">
+          <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+  
+    <!-- Mobile nav -->
+    <nav class="mobile-nav">
+      <div class="mobile-nav-header">
+        <div class="mobile-nav-logo">Explore</div>
+        <button class="mobile-nav-close">
+            <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <ul>
+        <li><a href="/">About</a></li>
+        <li><a href="/projects">Projects</a></li>
+        <li><a href="/resume">Resume</a></li>
+      </ul>
+    </nav>
+    <div class="overlay"></div>
+    
+    <!-- Projects Header -->
+    <section class="projects-header">
+      <div class="projects-header-content">
+        <h1>My Projects</h1>
+        <p>Here are some of the projects I've worked on, showcasing my skills in web development, programming, and problem-solving.</p>
+      </div>
+    </section>
+  
+  
+  <!-- Projects Section -->
+  <section class="projects-section">
+    <h2>Highlights</h2>
+    <div class="projects-grid">
+
+<!-- Project 1 -->
+        <div class="project-card">
+            <div class="project-image"><i class="fa-solid fa-hotel"></i></div>
+            <div class="project-content">
+              <h3>Hotel-Reservation-System</h3>
+              <p>Udacity: Java-based Hotel Reservation System to browse rooms, book or cancel reservations, and manage customer data. Implements OOP and file handling with a simple, user-friendly interface.</p>
+              <div class="project-tech">
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">Java</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/vennela-sindhu/Hotel-Reservation-System" class="project-link" target="_blank"><i class="fab fa-github"></i> View Code</a>
+              </div>
+            </div>
+          </div>
+      <!-- Project 2 -->
+      <div class="project-card">
+        <div class="project-image"><i class="fa-solid fa-address-card"></i></div>
+        <div class="project-content">
+          <h3>Portfolio</h3>
+          <p>A showcase of my projects, skills, and experiences reflecting my journey as a developer and learner.</p>
+          <div class="project-tech">
+            <span class="tech-tag">HTML</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">Python</span>
+
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/vennela-sindhu/Portfolio" class="project-link" target="_blank"><i class="fab fa-github"></i> View Code</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card">
+        <div class="project-image"><i class="fas fa-shopping-cart"></i></div>
+        <div class="project-content">
+          <h3>Shopping Cart</h3>
+         <p> A Udacity project creating a shopping cart system with features like adding/removing items, calculating totals, and checkout simulation.</p>
+          <div class="project-tech">
+            <span class="tech-tag">HTML</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">JavaScript</span></div>
+          <div class="project-links">
+            <a href="https://github.com/vennela-sindhu/Shopping-Cart" class="project-link" target="_blank"><i class="fab fa-github"></i> View Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- GitHub Section -->
+  <section class="github-section">
+    <h2>More Projects on GitHub</h2>
+    <p>Explore all my projects, including smaller experiments, coding challenges, and collaborative work on my GitHub profile.</p>
+    <a href="https://github.com/vennela-sindhu" class="github-btn" target="_blank"><i class="fab fa-github"></i> View All Projects on GitHub</a>
+  </section>
+
+  <!-- link to javascript file -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Vennela Sindhu. All rights reserved.</p>
+  </footer>
+
+
+</body>
+</html>
